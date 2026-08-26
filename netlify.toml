@@ -1,0 +1,11 @@
+[build]
+  # No hay build real (no hay bundler ni framework): este comando sólo
+  # reemplaza los dos placeholders del HTML por las variables de entorno
+  # que configures en Netlify (Site settings → Environment variables).
+  command = "sh netlify-build.sh"
+  publish = "app"
+
+[[headers]]
+  for = "/service-worker.js"
+  [headers.values]
+    Cache-Control = "no-cache"

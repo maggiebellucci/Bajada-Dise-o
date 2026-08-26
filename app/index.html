@@ -1,0 +1,1530 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Bajadas de Diseño</title>
+<meta name="theme-color" content="#1e1c1a" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icons/icon-192.png" />
+<link rel="apple-touch-icon" href="icons/icon-192.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+<!-- ==========================================================
+     CONFIGURACIÓN — lo único que hay que editar para conectar
+     esta app a tu proyecto de Supabase. Ver DEPLOY.md.
+     Netlify reemplaza estos dos placeholders en el build a partir
+     de las variables de entorno SUPABASE_URL / SUPABASE_ANON_KEY.
+     Si estás probando en tu compu sin Netlify, pegá los valores
+     directo acá en lugar de los placeholders.
+     ========================================================== -->
+<script>
+  window.APP_CONFIG = {
+    SUPABASE_URL: "__SUPABASE_URL__",
+    SUPABASE_ANON_KEY: "__SUPABASE_ANON_KEY__"
+  };
+</script>
+
+<style>
+  :root {
+    --paper: #f1efe9;
+    --surface: #ffffff;
+    --surface-2: #f8f6f1;
+    --ink: #1e1c1a;
+    --muted: #7a756c;
+    --line: #e1dcd1;
+    --line-strong: #cfc8ba;
+    --accent: #e8432c;
+    --accent-ink: #fff9f6;
+    --accent-tint: #fbe2dc;
+    --danger: #c6392a;
+    --pend-bg: #fbefd9; --pend-fg: #8a5c10;
+    --asig-bg: #efe6fb; --asig-fg: #6c3fb0;
+    --proc-bg: #e3edfb; --proc-fg: #2456a6;
+    --rev-bg:  #fde9c8; --rev-fg:  #a15b06;
+    --camb-bg: #fbe0da; --camb-fg: #c6392a;
+    --apro-bg: #e1f4e8; --apro-fg: #1c7a48;
+    --entr-bg: #e4e2dc; --entr-fg: #4a443a;
+    --shadow: 0 1px 2px rgba(30,28,26,0.06), 0 8px 24px -12px rgba(30,28,26,0.18);
+    --radius: 14px;
+    --safe-b: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #171512; --surface: #211e1a; --surface-2: #292520;
+      --ink: #ede9e2; --muted: #a29a8d; --line: #37322b; --line-strong: #4a443a;
+      --accent: #ff6b4d; --accent-ink: #201009; --accent-tint: #3a2018;
+      --danger: #ff7a68;
+      --pend-bg:#3a2c10; --pend-fg:#f0c368;
+      --asig-bg:#2c2140; --asig-fg:#c6a8ff;
+      --proc-bg:#122a45; --proc-fg:#8fc0ff;
+      --rev-bg:#3a2a0c;  --rev-fg:#f2b04d;
+      --camb-bg:#3a1c16; --camb-fg:#ff9c8c;
+      --apro-bg:#123321; --apro-fg:#7fdca5;
+      --entr-bg:#2b2822; --entr-fg:#bdb6a9;
+      --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px -12px rgba(0,0,0,0.5);
+    }
+  }
+  :root[data-theme="dark"] {
+      --paper: #171512; --surface: #211e1a; --surface-2: #292520;
+      --ink: #ede9e2; --muted: #a29a8d; --line: #37322b; --line-strong: #4a443a;
+      --accent: #ff6b4d; --accent-ink: #201009; --accent-tint: #3a2018;
+      --danger: #ff7a68;
+      --pend-bg:#3a2c10; --pend-fg:#f0c368;
+      --asig-bg:#2c2140; --asig-fg:#c6a8ff;
+      --proc-bg:#122a45; --proc-fg:#8fc0ff;
+      --rev-bg:#3a2a0c;  --rev-fg:#f2b04d;
+      --camb-bg:#3a1c16; --camb-fg:#ff9c8c;
+      --apro-bg:#123321; --apro-fg:#7fdca5;
+      --entr-bg:#2b2822; --entr-fg:#bdb6a9;
+      --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px -12px rgba(0,0,0,0.5);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; }
+  body {
+    background: var(--paper); color: var(--ink);
+    font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.5; -webkit-font-smoothing: antialiased;
+    overscroll-behavior-y: none;
+  }
+  h1, h2, h3 { font-family: "Big Shoulders Display", "Arial Narrow", sans-serif; margin: 0; text-wrap: balance; }
+  .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+  button, input, select, textarea { font-family: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  [hidden] { display: none !important; }
+  a { color: var(--accent); }
+
+  /* ---------- layout shells ---------- */
+  #screen-loading, #screen-login, #screen-pending {
+    min-height: 100dvh; display: flex; align-items: center; justify-content: center; flex-direction: column;
+    padding: 24px; text-align: center; gap: 14px;
+  }
+  .brand-mark {
+    width: 52px; height: 52px; display: grid; place-items: center;
+    background: var(--ink); color: var(--accent);
+    border-radius: 12px; font-family: "Big Shoulders Display", sans-serif; font-weight: 800; font-size: 24px;
+  }
+  #screen-login h1, #screen-pending h1 { font-size: 26px; margin-top: 6px; }
+  .auth-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 24px; width: 100%; max-width: 360px; }
+  .auth-card input[type="email"] { width: 100%; padding: 11px 13px; border: 1px solid var(--line-strong); border-radius: 9px; background: var(--paper); color: var(--ink); font-size: 15px; margin-bottom: 12px; }
+  .btn { border: none; border-radius: 10px; font-weight: 700; font-size: 14.5px; padding: 11px 18px; cursor: pointer; }
+  .btn-primary { background: var(--accent); color: var(--accent-ink); }
+  .btn-primary:hover { filter: brightness(1.06); }
+  .btn-primary:disabled { opacity: 0.55; cursor: wait; }
+  .btn-ghost { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); }
+  .btn-block { width: 100%; }
+  .muted { color: var(--muted); font-size: 13.5px; }
+  .error-msg { color: var(--danger); font-size: 13px; font-weight: 600; min-height: 18px; }
+
+  #app { display: none; min-height: 100dvh; flex-direction: column; }
+  #app.show { display: flex; }
+
+  .topbar {
+    position: sticky; top: 0; z-index: 20;
+    background: var(--paper); border-bottom: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 16px; gap: 10px;
+  }
+  .topbar .brand { display: flex; align-items: center; gap: 10px; }
+  .topbar .brand-mark { width: 34px; height: 34px; font-size: 16px; border-radius: 9px; }
+  .topbar h1 { font-size: 19px; }
+  .realtime-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--apro-fg); flex-shrink: 0; transition: background 0.2s; }
+  .realtime-dot.off { background: var(--line-strong); }
+  .realtime-dot.pulse { animation: pulse-dot 1.1s ease; }
+  @keyframes pulse-dot { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent);} 100% { box-shadow: 0 0 0 10px transparent; } }
+  @media (prefers-reduced-motion: reduce) { .realtime-dot.pulse { animation: none; } }
+
+  .user-chip {
+    display: flex; align-items: center; gap: 8px; background: var(--surface-2); border: 1px solid var(--line);
+    border-radius: 999px; padding: 5px 10px 5px 5px; cursor: pointer; font-size: 12.5px; font-weight: 600;
+  }
+  .user-avatar { width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: var(--paper); display: grid; place-items: center; font-size: 11px; font-weight: 700; }
+  .user-menu { position: absolute; right: 16px; top: 56px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); padding: 10px; z-index: 30; min-width: 180px; }
+  .user-menu p { margin: 0 0 8px; font-size: 13px; }
+  .user-menu .rol-badge { display: inline-block; background: var(--surface-2); border-radius: 999px; padding: 2px 8px; font-size: 11px; font-weight: 700; margin-top: 2px; }
+
+  .nav-tabs { display: flex; gap: 4px; padding: 8px 16px 0; }
+  .nav-tab { border: none; background: none; color: var(--muted); font-weight: 700; font-size: 13.5px; padding: 8px 4px; cursor: pointer; border-bottom: 2px solid transparent; }
+  .nav-tab[aria-selected="true"] { color: var(--ink); border-color: var(--accent); }
+
+  main { flex: 1; padding: 16px 16px calc(90px + var(--safe-b)); max-width: 980px; margin: 0 auto; width: 100%; }
+  .view[hidden] { display: none; }
+
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; align-items: center; }
+  .filter-chip { border: 1px solid var(--line-strong); background: var(--surface); border-radius: 999px; padding: 7px 13px; font-size: 12.5px; font-weight: 600; color: var(--muted); cursor: pointer; }
+  .filter-chip .n { font-family: "IBM Plex Mono", monospace; font-size: 11px; }
+  .filter-chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .toolbar select, .toolbar input[type="search"] { border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); border-radius: 9px; padding: 7px 10px; font-size: 13px; }
+
+  .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; margin-bottom: 18px; }
+  .kpi-tile { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  .kpi-tile .kpi-n { font-family: "Big Shoulders Display", sans-serif; font-size: 26px; font-weight: 800; line-height: 1; }
+  .kpi-tile .kpi-l { font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; margin-top: 4px; }
+  .kpi-tile.warn .kpi-n { color: var(--danger); }
+
+  .group-title { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin: 20px 0 8px; }
+  .group-title:first-child { margin-top: 0; }
+
+  .pedidos-list { display: flex; flex-direction: column; gap: 12px; }
+  .pedido-card {
+    display: flex; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
+    box-shadow: var(--shadow); overflow: hidden; cursor: pointer; text-align: left; width: 100%; padding: 0;
+    transition: box-shadow 0.15s;
+  }
+  .pedido-card:hover { box-shadow: 0 2px 4px rgba(0,0,0,0.08), 0 10px 26px -12px rgba(0,0,0,0.22); }
+  .pedido-card.flash { animation: flash-card 1.8s ease; }
+  @keyframes flash-card { 0% { background: var(--accent-tint); } 100% { background: var(--surface); } }
+  @media (prefers-reduced-motion: reduce) { .pedido-card.flash { animation: none; } }
+  .p-stripe { width: 6px; flex-shrink: 0; }
+  .p-thumb { width: 68px; flex-shrink: 0; background: var(--surface-2); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .p-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .p-thumb .ph { font-size: 22px; opacity: 0.35; }
+  .p-body { flex: 1; padding: 12px 14px; min-width: 0; }
+  .p-head { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+  .p-marca { font-size: 17px; font-weight: 800; font-family: "Big Shoulders Display", sans-serif; }
+  .p-tipo { font-size: 12.5px; color: var(--muted); margin-top: -2px; }
+  .p-deadline { text-align: right; font-family: "IBM Plex Mono", monospace; font-size: 11.5px; color: var(--muted); white-space: nowrap; flex-shrink: 0; }
+  .p-deadline .urgent { color: var(--danger); font-weight: 700; }
+  .p-deadline .today { color: var(--accent); font-weight: 700; }
+  .p-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; align-items: center; }
+  .pill { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+  .pill.pendiente_de_asignar { background: var(--pend-bg); color: var(--pend-fg); }
+  .pill.asignado { background: var(--asig-bg); color: var(--asig-fg); }
+  .pill.en_proceso { background: var(--proc-bg); color: var(--proc-fg); }
+  .pill.en_revision { background: var(--rev-bg); color: var(--rev-fg); }
+  .pill.cambios_pedidos { background: var(--camb-bg); color: var(--camb-fg); }
+  .pill.aprobado { background: var(--apro-bg); color: var(--apro-fg); }
+  .pill.entregado { background: var(--entr-bg); color: var(--entr-fg); }
+  .tag-pill { font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); color: var(--ink); }
+  .prio-alta { color: var(--danger); }
+
+  .empty-state { text-align: center; padding: 50px 20px; color: var(--muted); border: 1px dashed var(--line-strong); border-radius: var(--radius); }
+  .empty-state .em-mark { font-size: 30px; margin-bottom: 8px; }
+
+  /* ---------- FAB ---------- */
+  .fab {
+    position: fixed; right: 18px; bottom: calc(18px + var(--safe-b)); z-index: 25;
+    background: var(--accent); color: var(--accent-ink); border: none; border-radius: 999px;
+    padding: 14px 20px; font-weight: 700; font-size: 14px; box-shadow: var(--shadow); cursor: pointer;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  /* ---------- modal / sheet ---------- */
+  .overlay { position: fixed; inset: 0; background: rgba(20,18,16,0.45); z-index: 40; display: flex; align-items: flex-end; justify-content: center; }
+  @media (min-width: 760px) { .overlay { align-items: center; } }
+  .sheet {
+    background: var(--paper); width: 100%; max-width: 640px; max-height: 92dvh; overflow-y: auto;
+    border-radius: 18px 18px 0 0; box-shadow: var(--shadow); display: flex; flex-direction: column;
+  }
+  @media (min-width: 760px) { .sheet { border-radius: 18px; max-height: 88dvh; } }
+  .sheet-head { position: sticky; top: 0; background: var(--paper); border-bottom: 1px solid var(--line); padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; z-index: 1; }
+  .sheet-head h2 { font-size: 20px; }
+  .sheet-close { border: none; background: var(--surface-2); border-radius: 50%; width: 32px; height: 32px; font-size: 16px; cursor: pointer; color: var(--ink); }
+  .sheet-body { padding: 16px 18px calc(24px + var(--safe-b)); }
+
+  .field { margin-bottom: 18px; }
+  .field:last-child { margin-bottom: 0; }
+  .field label.field-label { display: block; font-weight: 700; font-size: 14px; margin-bottom: 5px; }
+  .field .hint { font-size: 12px; color: var(--muted); margin-bottom: 7px; }
+  .required { color: var(--accent); }
+  input[type="text"], input[type="date"], input[type="search"], textarea, select {
+    width: 100%; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 9px;
+    color: var(--ink); font-size: 14.5px; padding: 10px 12px;
+  }
+  textarea { resize: vertical; min-height: 90px; }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 520px) { .row-2 { grid-template-columns: 1fr; } }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { border: 1px solid var(--line-strong); background: var(--surface); border-radius: 10px; padding: 8px 12px; cursor: pointer; font-size: 13px; font-weight: 700; }
+  .chip.active { background: var(--accent-tint); border-color: var(--accent); color: var(--accent); }
+  .radio-row { display: flex; gap: 8px; }
+  .radio-row label { flex: 1; text-align: center; border: 1px solid var(--line-strong); border-radius: 9px; padding: 8px; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .radio-row input { display: none; }
+  .radio-row input:checked + span { color: var(--accent); }
+  .radio-row label:has(input:checked) { border-color: var(--accent); background: var(--accent-tint); }
+
+  .staged-list, .adjuntos-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+  .staged-item, .adjunto-item { display: flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 9px; padding: 7px 10px; font-size: 13px; }
+  .staged-item .name, .adjunto-item .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .staged-item button.rm { border: none; background: none; color: var(--muted); cursor: pointer; font-size: 15px; }
+  .adjunto-item img.thumb { width: 32px; height: 32px; object-fit: cover; border-radius: 6px; flex-shrink: 0; }
+  .adjunto-item .ic { width: 32px; height: 32px; border-radius: 6px; background: var(--surface-2); display: grid; place-items: center; flex-shrink: 0; font-size: 15px; }
+  .upload-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .upload-row .btn-small { font-size: 12.5px; padding: 8px 12px; }
+  .link-input-row { display: flex; gap: 6px; margin-top: 8px; }
+  .link-input-row input { flex: 1; }
+  .video-warning { background: var(--camb-bg); color: var(--camb-fg); border-radius: 9px; padding: 9px 11px; font-size: 12.5px; font-weight: 600; margin-top: 8px; }
+
+  .ronda-block { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 14px; }
+  .ronda-block:first-child { border-top: none; padding-top: 0; margin-top: 0; }
+  .ronda-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 8px; }
+
+  .comentarios-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
+  .comentario { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; }
+  .comentario .c-head { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); margin-bottom: 3px; font-weight: 600; }
+  .comentario .c-texto { font-size: 14px; white-space: pre-wrap; }
+  .comment-form { display: flex; gap: 8px; }
+  .comment-form textarea { min-height: 44px; }
+
+  .action-bar { position: sticky; bottom: 0; background: var(--paper); border-top: 1px solid var(--line); padding: 12px 18px calc(12px + var(--safe-b)); display: flex; gap: 8px; flex-wrap: wrap; }
+  .action-bar .btn { flex: 1; min-width: 130px; }
+  .btn-outline { background: var(--surface); border: 1px solid var(--line-strong); color: var(--ink); }
+  .btn-danger-outline { background: var(--surface); border: 1px solid var(--danger); color: var(--danger); }
+
+  .admin-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .admin-table th { text-align: left; font-size: 11px; text-transform: uppercase; color: var(--muted); padding: 6px 8px; border-bottom: 1px solid var(--line); }
+  .admin-table td { padding: 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  .admin-table select, .admin-table input[type=text] { padding: 5px 7px; font-size: 12.5px; }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+  .table-wrap .admin-table { min-width: 480px; }
+  .inline-add { display: flex; gap: 8px; margin-top: 12px; }
+  .inline-add input { flex: 1; }
+  .badge-toggle { border: 1px solid var(--line-strong); background: var(--surface); border-radius: 999px; padding: 3px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+  .badge-toggle.on { background: var(--apro-bg); color: var(--apro-fg); border-color: transparent; }
+  .badge-toggle.off { background: var(--entr-bg); color: var(--entr-fg); border-color: transparent; }
+
+  .toast { position: fixed; left: 50%; bottom: calc(24px + var(--safe-b)); transform: translateX(-50%); background: var(--ink); color: var(--paper); padding: 11px 18px; border-radius: 10px; font-size: 13.5px; font-weight: 600; box-shadow: var(--shadow); z-index: 60; max-width: 90vw; }
+  .toast[hidden] { display: none; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+</style>
+</head>
+<body>
+
+<div id="screen-loading">
+  <div class="brand-mark">B</div>
+  <p class="muted">Cargando…</p>
+</div>
+
+<div id="screen-login" hidden>
+  <div class="brand-mark">B</div>
+  <h1>Bajadas de Diseño</h1>
+  <p class="muted">Entrá con el mail de la agencia. Te mandamos un link, sin contraseña.</p>
+  <div class="auth-card">
+    <form id="login-form">
+      <input type="email" id="login-email" placeholder="tu@agencia.com" autocomplete="email" required />
+      <button type="submit" class="btn btn-primary btn-block" id="login-btn">Enviarme el link</button>
+      <p class="error-msg" id="login-msg"></p>
+    </form>
+    <div id="login-sent" hidden>
+      <p style="font-size:14px;">Te mandamos un link a <strong id="login-sent-email"></strong>. Abrilo desde este mismo dispositivo.</p>
+      <button class="btn btn-ghost btn-block" id="login-retry">Usar otro mail</button>
+    </div>
+  </div>
+</div>
+
+<div id="screen-pending" hidden>
+  <div class="brand-mark">B</div>
+  <h1>Ya casi</h1>
+  <p class="muted" style="max-width:320px;">Tu cuenta todavía no tiene un rol asignado. Avisale a un admin de la agencia para que te habilite el acceso.</p>
+  <button class="btn btn-ghost" id="pending-signout">Cerrar sesión</button>
+</div>
+
+<div id="app">
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-mark">B</div>
+      <h1>Bajadas</h1>
+      <span class="realtime-dot off" id="realtime-dot" title="Estado de conexión en vivo"></span>
+    </div>
+    <button class="user-chip" id="user-chip">
+      <span class="user-avatar" id="user-avatar">--</span>
+      <span id="user-chip-label">…</span>
+    </button>
+  </div>
+
+  <div class="user-menu" id="user-menu" hidden>
+    <p><strong id="menu-nombre"></strong><br /><span class="mono muted" id="menu-email"></span><br /><span class="rol-badge" id="menu-rol"></span></p>
+    <button class="btn btn-ghost btn-block" id="btn-signout">Cerrar sesión</button>
+  </div>
+
+  <nav class="nav-tabs" id="admin-nav" hidden>
+    <button class="nav-tab" data-view="tablero" aria-selected="true">Tablero</button>
+    <button class="nav-tab" data-view="usuarios" aria-selected="false">Usuarios</button>
+    <button class="nav-tab" data-view="catalogos" aria-selected="false">Marcas y tipos</button>
+  </nav>
+
+  <main>
+    <!-- Diseñadora -->
+    <section class="view" id="view-disenadora" hidden>
+      <div class="toolbar" id="dis-filters"></div>
+      <div id="dis-list"></div>
+    </section>
+
+    <!-- Account manager -->
+    <section class="view" id="view-am" hidden>
+      <div id="am-groups"></div>
+    </section>
+
+    <!-- Admin: tablero -->
+    <section class="view" id="view-tablero" hidden>
+      <div class="kpi-row" id="admin-kpis"></div>
+      <div class="toolbar" id="admin-filters"></div>
+      <div id="admin-list"></div>
+    </section>
+
+    <!-- Admin: usuarios -->
+    <section class="view" id="view-usuarios" hidden>
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead><tr><th>Nombre</th><th>Email</th><th>Rol</th><th>Activo</th></tr></thead>
+          <tbody id="usuarios-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Admin: catálogos -->
+    <section class="view" id="view-catalogos" hidden>
+      <h3 style="margin-bottom:10px;">Marcas</h3>
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead><tr><th>Nombre</th><th>Rubro</th><th>Activa</th></tr></thead>
+          <tbody id="marcas-tbody"></tbody>
+        </table>
+      </div>
+      <div class="inline-add">
+        <input type="text" id="nueva-marca-nombre" placeholder="Nueva marca…" />
+        <select id="nueva-marca-rubro"><option value="gastronomica">Gastronómica</option><option value="inmobiliaria">Inmobiliaria</option><option value="otro">Otro</option></select>
+        <button class="btn btn-primary" id="btn-add-marca">Agregar</button>
+      </div>
+
+      <h3 style="margin:22px 0 10px;">Tipos de pieza</h3>
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead><tr><th>Nombre</th><th>Activo</th></tr></thead>
+          <tbody id="tipos-tbody"></tbody>
+        </table>
+      </div>
+      <div class="inline-add">
+        <input type="text" id="nuevo-tipo-nombre" placeholder="Nuevo tipo de pieza…" />
+        <button class="btn btn-primary" id="btn-add-tipo">Agregar</button>
+      </div>
+    </section>
+  </main>
+
+  <button class="fab" id="fab-nuevo" hidden>+ Nuevo pedido</button>
+</div>
+
+<div id="modal-root"></div>
+<div id="toast" class="toast" role="status" hidden></div>
+
+<!-- SDK de Supabase por CDN -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* =====================================================================
+   Bajadas de Diseño — lógica de la app
+   =====================================================================
+   Nota de arquitectura: las reglas de "quién puede hacer qué" están
+   implementadas DE VERDAD en Postgres (RLS + trigger de transiciones,
+   ver schema.sql). Todo lo de acá que decide qué botón mostrar es sólo
+   para que la interfaz no ofrezca acciones que el server va a
+   rechazar — es conveniencia de UX, no el mecanismo de seguridad.
+   ===================================================================== */
+(function () {
+  "use strict";
+
+  /* ---------------------------------------------------------------
+     0) Cliente de Supabase
+     --------------------------------------------------------------- */
+  var cfg = window.APP_CONFIG || {};
+  if (!cfg.SUPABASE_URL || cfg.SUPABASE_URL.indexOf("__") === 0) {
+    document.getElementById("screen-loading").innerHTML =
+      '<p style="max-width:340px;color:#c6392a;font-weight:600;">Falta configurar SUPABASE_URL / SUPABASE_ANON_KEY en index.html (o las variables de entorno en Netlify). Revisá DEPLOY.md.</p>';
+    return;
+  }
+  var sb = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
+
+  /* ---------------------------------------------------------------
+     1) Constantes
+     --------------------------------------------------------------- */
+  var ESTADOS = ["pendiente_de_asignar", "asignado", "en_proceso", "en_revision", "cambios_pedidos", "aprobado", "entregado"];
+  var ESTADO_LABEL = {
+    pendiente_de_asignar: "Sin asignar", asignado: "Asignado", en_proceso: "En proceso",
+    en_revision: "En revisión", cambios_pedidos: "Cambios pedidos", aprobado: "Aprobado", entregado: "Entregado"
+  };
+  var FORMATOS_DISPONIBLES = [
+    { id: "feed", label: "Feed" }, { id: "story", label: "Story" },
+    { id: "reel", label: "Reel" }, { id: "print", label: "Print" }
+  ];
+  var MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+  var MIME_ADJUNTOS = "image/png,image/jpeg,image/webp,image/gif,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/plain";
+  var BUCKET = "adjuntos";
+
+  /* ---------------------------------------------------------------
+     2) Estado en memoria
+     --------------------------------------------------------------- */
+  var STATE = {
+    session: null,
+    profile: null,
+    marcas: [],
+    tiposPieza: [],
+    pedidos: [],
+    adjuntosPorPedido: {}, // pedido_id -> [adjunto,...]
+    comentariosPorPedido: {}, // pedido_id -> [comentario,...] (sólo se llena al abrir el detalle)
+    perfiles: {}, // id -> {nombre,email,rol}
+    adminView: "tablero",
+    disFiltro: "sin_asignar",
+    signedUrlCache: {}, // path -> {url, exp}
+    openPedidoId: null,
+    realtimeChannels: []
+  };
+
+  /* ---------------------------------------------------------------
+     3) Helpers de DOM
+     --------------------------------------------------------------- */
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function el(html) { var d = document.createElement("div"); d.innerHTML = html.trim(); return d.firstElementChild; }
+
+  var toastTimer = null;
+  function toast(msg) {
+    var t = document.getElementById("toast");
+    t.textContent = msg; t.hidden = false;
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.hidden = true; }, 3200);
+  }
+
+  function parseLocalDate(s) {
+    if (!s) return null;
+    var p = s.split("-");
+    if (p.length !== 3) return null;
+    var d = new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function fmtDate(s) {
+    var d = parseLocalDate(s);
+    if (!d) return s || "-";
+    return d.getDate() + " " + MESES[d.getMonth()];
+  }
+  function deadlineInfo(s) {
+    var d = parseLocalDate(s);
+    if (!d) return { text: "-", cls: "" };
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var diff = Math.round((d - today) / 86400000);
+    if (diff < 0) return { text: "Vencido hace " + Math.abs(diff) + "d", cls: "urgent" };
+    if (diff === 0) return { text: "Hoy", cls: "today" };
+    if (diff === 1) return { text: "Mañana", cls: "today" };
+    return { text: fmtDate(s), cls: "" };
+  }
+  function initials(nombre, email) {
+    var src = (nombre || "").trim() || (email || "");
+    var parts = src.split(/\s+/).filter(Boolean);
+    if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+    return src.slice(0, 2).toUpperCase();
+  }
+  function nombrePerfil(id) {
+    var p = STATE.perfiles[id];
+    return p ? (p.nombre || p.email) : "—";
+  }
+  function nombreMarca(id) { var m = STATE.marcas.find(function (x) { return x.id === id; }); return m ? m.nombre : "—"; }
+  function nombreTipo(id) { var t = STATE.tiposPieza.find(function (x) { return x.id === id; }); return t ? t.nombre : "—"; }
+
+  /* ---------------------------------------------------------------
+     4) Auth
+     --------------------------------------------------------------- */
+  function showScreen(id) {
+    ["screen-loading", "screen-login", "screen-pending"].forEach(function (s) {
+      document.getElementById(s).hidden = s !== id;
+    });
+    document.getElementById("app").classList.toggle("show", id === "app");
+  }
+
+  document.getElementById("login-form").addEventListener("submit", async function (e) {
+    e.preventDefault();
+    var email = document.getElementById("login-email").value.trim();
+    var btn = document.getElementById("login-btn");
+    var msg = document.getElementById("login-msg");
+    msg.textContent = "";
+    btn.disabled = true; btn.textContent = "Enviando…";
+    var res = await sb.auth.signInWithOtp({ email: email, options: { emailRedirectTo: window.location.origin + window.location.pathname } });
+    btn.disabled = false; btn.textContent = "Enviarme el link";
+    if (res.error) {
+      msg.textContent = "No se pudo enviar el link. Probá de nuevo.";
+      return;
+    }
+    document.getElementById("login-form").hidden = true;
+    document.getElementById("login-sent").hidden = false;
+    document.getElementById("login-sent-email").textContent = email;
+  });
+  document.getElementById("login-retry").addEventListener("click", function () {
+    document.getElementById("login-form").hidden = false;
+    document.getElementById("login-sent").hidden = true;
+  });
+  document.getElementById("pending-signout").addEventListener("click", function () { sb.auth.signOut(); });
+  document.getElementById("btn-signout").addEventListener("click", function () { sb.auth.signOut(); });
+
+  document.getElementById("user-chip").addEventListener("click", function () {
+    document.getElementById("user-menu").hidden = !document.getElementById("user-menu").hidden;
+  });
+  document.addEventListener("click", function (e) {
+    var menu = document.getElementById("user-menu");
+    if (!menu.hidden && !menu.contains(e.target) && e.target.id !== "user-chip" && !document.getElementById("user-chip").contains(e.target)) {
+      menu.hidden = true;
+    }
+  });
+
+  async function boot() {
+    var got = await sb.auth.getSession();
+    STATE.session = got.data.session;
+    sb.auth.onAuthStateChange(function (event, session) {
+      var hadSession = !!STATE.session;
+      STATE.session = session;
+      if (event === "SIGNED_OUT") { teardownRealtime(); showScreen("screen-login"); return; }
+      if (session && !hadSession) { onLoggedIn(); }
+    });
+    if (STATE.session) { await onLoggedIn(); } else { showScreen("screen-login"); }
+  }
+
+  async function onLoggedIn() {
+    showScreen("screen-loading");
+    var uid = STATE.session.user.id;
+    var profRes = await sb.from("profiles").select("*").eq("id", uid).single();
+    if (profRes.error || !profRes.data) {
+      toast("No se pudo cargar tu perfil. Reintentá recargando la página.");
+      showScreen("screen-login");
+      return;
+    }
+    STATE.profile = profRes.data;
+    if (STATE.profile.rol === "pendiente" || !STATE.profile.activo) {
+      showScreen("screen-pending");
+      return;
+    }
+    await loadEverything();
+    setupChrome();
+    setupRealtime();
+    showScreen("app");
+  }
+
+  /* ---------------------------------------------------------------
+     5) Carga de datos
+     --------------------------------------------------------------- */
+  async function loadEverything() {
+    var results = await Promise.all([
+      sb.from("marcas").select("*").order("nombre"),
+      sb.from("tipos_pieza").select("*").order("nombre"),
+      sb.from("pedidos").select("*").order("fecha_necesidad", { ascending: true }),
+      sb.from("profiles").select("*").order("email")
+    ]);
+    STATE.marcas = results[0].data || [];
+    STATE.tiposPieza = results[1].data || [];
+    STATE.pedidos = results[2].data || [];
+    var perfiles = results[3].data || [];
+    STATE.perfiles = {};
+    perfiles.forEach(function (p) { STATE.perfiles[p.id] = p; });
+    STATE.todosLosPerfiles = perfiles;
+
+    await loadAdjuntosPreview();
+  }
+
+  async function loadAdjuntosPreview() {
+    var ids = STATE.pedidos.map(function (p) { return p.id; });
+    if (!ids.length) { STATE.adjuntosPorPedido = {}; return; }
+    var res = await sb.from("adjuntos").select("*").in("pedido_id", ids).order("creado_en", { ascending: false });
+    var byPedido = {};
+    (res.data || []).forEach(function (a) {
+      (byPedido[a.pedido_id] = byPedido[a.pedido_id] || []).push(a);
+    });
+    STATE.adjuntosPorPedido = byPedido;
+  }
+
+  async function loadComentarios(pedidoId) {
+    var res = await sb.from("comentarios").select("*").eq("pedido_id", pedidoId).order("creado_en", { ascending: true });
+    STATE.comentariosPorPedido[pedidoId] = res.data || [];
+  }
+
+  /* ---------------------------------------------------------------
+     6) Realtime
+     --------------------------------------------------------------- */
+  function pulseRealtimeDot() {
+    var dot = document.getElementById("realtime-dot");
+    dot.classList.remove("pulse");
+    void dot.offsetWidth;
+    dot.classList.add("pulse");
+  }
+
+  function upsertLocal(list, row, idKey) {
+    var i = list.findIndex(function (x) { return x[idKey] === row[idKey]; });
+    if (i === -1) list.push(row); else list[i] = row;
+  }
+
+  function handlePedidoChange(payload) {
+    if (payload.eventType === "DELETE") {
+      STATE.pedidos = STATE.pedidos.filter(function (p) { return p.id !== payload.old.id; });
+    } else {
+      upsertLocal(STATE.pedidos, payload.new, "id");
+    }
+    pulseRealtimeDot();
+    renderCurrentView();
+    flashCard(payload.new && payload.new.id);
+  }
+  function handleAdjuntoChange(payload) {
+    var row = payload.new || payload.old;
+    if (!row) return;
+    var known = STATE.pedidos.some(function (p) { return p.id === row.pedido_id; });
+    if (!known) return; // no es un pedido que tengamos cargado (RLS igual lo hubiera bloqueado si no correspondía)
+    var list = STATE.adjuntosPorPedido[row.pedido_id] || [];
+    if (payload.eventType === "DELETE") {
+      list = list.filter(function (a) { return a.id !== row.id; });
+    } else {
+      upsertLocal(list, payload.new, "id");
+    }
+    STATE.adjuntosPorPedido[row.pedido_id] = list;
+    pulseRealtimeDot();
+    renderCurrentView();
+    if (STATE.openPedidoId === row.pedido_id) renderDetalleAdjuntos(row.pedido_id);
+    if (payload.eventType === "INSERT" && row.pedido_id !== STATE.openPedidoId) toast("Nuevo adjunto en un pedido");
+  }
+  function handleComentarioChange(payload) {
+    var row = payload.new || payload.old;
+    if (!row) return;
+    if (STATE.comentariosPorPedido[row.pedido_id]) {
+      if (payload.eventType === "INSERT") STATE.comentariosPorPedido[row.pedido_id].push(row);
+    }
+    pulseRealtimeDot();
+    if (STATE.openPedidoId === row.pedido_id) renderDetalleComentarios(row.pedido_id);
+  }
+
+  function flashCard(pedidoId) {
+    if (!pedidoId) return;
+    setTimeout(function () {
+      var card = document.querySelector('.pedido-card[data-id="' + pedidoId + '"]');
+      if (card) { card.classList.add("flash"); setTimeout(function () { card.classList.remove("flash"); }, 1800); }
+    }, 30);
+  }
+
+  function setupRealtime() {
+    teardownRealtime();
+    var rol = STATE.profile.rol;
+    var uid = STATE.profile.id;
+    var channels = [];
+
+    if (rol === "admin") {
+      channels.push(sb.channel("rt-pedidos-admin").on("postgres_changes", { event: "*", schema: "public", table: "pedidos" }, handlePedidoChange).subscribe(onSub));
+    } else if (rol === "account_manager") {
+      channels.push(sb.channel("rt-pedidos-am").on("postgres_changes", { event: "*", schema: "public", table: "pedidos", filter: "creado_por=eq." + uid }, handlePedidoChange).subscribe(onSub));
+    } else if (rol === "disenadora") {
+      channels.push(sb.channel("rt-pedidos-dis-mios").on("postgres_changes", { event: "*", schema: "public", table: "pedidos", filter: "asignado_a=eq." + uid }, handlePedidoChange).subscribe(onSub));
+      channels.push(sb.channel("rt-pedidos-dis-cola").on("postgres_changes", { event: "*", schema: "public", table: "pedidos", filter: "estado=eq.pendiente_de_asignar" }, handlePedidoChange).subscribe(onSub));
+    }
+    // Adjuntos y comentarios: sin filtro fino de columna (postgres_changes
+    // no soporta OR de columnas distintas) — RLS igual sólo entrega las
+    // filas que el usuario puede ver, así que esto no es un hueco de
+    // seguridad, sólo trae algún evento de más que el handler descarta.
+    channels.push(sb.channel("rt-adjuntos").on("postgres_changes", { event: "*", schema: "public", table: "adjuntos" }, handleAdjuntoChange).subscribe(onSub));
+    channels.push(sb.channel("rt-comentarios").on("postgres_changes", { event: "*", schema: "public", table: "comentarios" }, handleComentarioChange).subscribe(onSub));
+
+    STATE.realtimeChannels = channels;
+  }
+  function onSub(status) {
+    var dot = document.getElementById("realtime-dot");
+    if (status === "SUBSCRIBED") dot.classList.remove("off");
+    else if (status === "CLOSED" || status === "CHANNEL_ERROR" || status === "TIMED_OUT") dot.classList.add("off");
+  }
+  function teardownRealtime() {
+    (STATE.realtimeChannels || []).forEach(function (ch) { sb.removeChannel(ch); });
+    STATE.realtimeChannels = [];
+  }
+
+  /* ---------------------------------------------------------------
+     7) Chrome de la app (topbar, tabs, fab) según rol
+     --------------------------------------------------------------- */
+  function setupChrome() {
+    var p = STATE.profile;
+    document.getElementById("user-avatar").textContent = initials(p.nombre, p.email);
+    document.getElementById("user-chip-label").textContent = (p.nombre || p.email).split(" ")[0];
+    document.getElementById("menu-nombre").textContent = p.nombre || p.email;
+    document.getElementById("menu-email").textContent = p.email;
+    document.getElementById("menu-rol").textContent = { admin: "Admin", account_manager: "Account manager", disenadora: "Diseñadora" }[p.rol] || p.rol;
+
+    document.getElementById("admin-nav").hidden = p.rol !== "admin";
+    document.getElementById("fab-nuevo").hidden = !(p.rol === "account_manager" || p.rol === "admin");
+
+    ["view-disenadora", "view-am", "view-tablero", "view-usuarios", "view-catalogos"].forEach(function (v) {
+      document.getElementById(v).hidden = true;
+    });
+    if (p.rol === "disenadora") document.getElementById("view-disenadora").hidden = false;
+    else if (p.rol === "account_manager") document.getElementById("view-am").hidden = false;
+    else if (p.rol === "admin") switchAdminView(STATE.adminView);
+
+    renderCurrentView();
+  }
+
+  $all(".nav-tab", document.getElementById("admin-nav")).forEach(function (btn) {
+    btn.addEventListener("click", function () { switchAdminView(btn.dataset.view); });
+  });
+  function switchAdminView(view) {
+    STATE.adminView = view;
+    ["tablero", "usuarios", "catalogos"].forEach(function (v) {
+      document.getElementById("view-" + v).hidden = v !== view;
+    });
+    $all(".nav-tab", document.getElementById("admin-nav")).forEach(function (btn) {
+      btn.setAttribute("aria-selected", String(btn.dataset.view === view));
+    });
+    renderCurrentView();
+  }
+
+  document.getElementById("fab-nuevo").addEventListener("click", function () { abrirFormularioNuevoPedido(); });
+
+  function renderCurrentView() {
+    if (!STATE.profile) return;
+    var rol = STATE.profile.rol;
+    if (rol === "disenadora") renderVistaDisenadora();
+    else if (rol === "account_manager") renderVistaAM();
+    else if (rol === "admin") {
+      if (STATE.adminView === "tablero") renderVistaAdminTablero();
+      else if (STATE.adminView === "usuarios") renderVistaUsuarios();
+      else if (STATE.adminView === "catalogos") renderVistaCatalogos();
+    }
+    if (STATE.openPedidoId) { renderDetalleAcciones(STATE.openPedidoId); renderDetalleUploader(STATE.openPedidoId); }
+  }
+
+  /* ---------------------------------------------------------------
+     8) Tarjeta de pedido (compartida entre vistas)
+     --------------------------------------------------------------- */
+  function thumbFor(pedidoId) {
+    var lista = STATE.adjuntosPorPedido[pedidoId] || [];
+    var img = lista.find(function (a) { return !a.es_link && esImagen(a.nombre); });
+    return img || null;
+  }
+  function esImagen(nombre) { return /\.(png|jpe?g|gif|webp)$/i.test(nombre || ""); }
+  function esVideoArchivo(file) {
+    if (file.type && file.type.indexOf("video/") === 0) return true;
+    return /\.(mp4|mov|avi|webm|mkv|m4v)$/i.test(file.name || "");
+  }
+
+  function pedidoCardHTML(p) {
+    var dl = deadlineInfo(p.fecha_necesidad);
+    var thumb = thumbFor(p.id);
+    var thumbHtml = thumb
+      ? '<div class="p-thumb" data-thumb-path="' + esc(thumb.url) + '"><span class="ph">🖼️</span></div>'
+      : '<div class="p-thumb"><span class="ph">🗂️</span></div>';
+    var formatosHtml = (p.formatos || []).map(function (f) {
+      var found = FORMATOS_DISPONIBLES.find(function (x) { return x.id === f; });
+      return '<span class="tag-pill">' + esc(found ? found.label : f) + "</span>";
+    }).join("");
+    return (
+      '<button type="button" class="pedido-card" data-id="' + esc(p.id) + '">' +
+      thumbHtml +
+      '<div class="p-body">' +
+      '<div class="p-head">' +
+      '<div><div class="p-marca">' + esc(nombreMarca(p.marca_id)) + '</div><div class="p-tipo">' + esc(nombreTipo(p.tipo_pieza_id)) + (p.campana ? " · " + esc(p.campana) : "") + "</div></div>" +
+      '<div class="p-deadline ' + dl.cls + '">' + esc(dl.text) + "</div>" +
+      "</div>" +
+      '<div class="p-meta">' +
+      '<span class="pill ' + p.estado + '">' + ESTADO_LABEL[p.estado] + "</span>" +
+      (p.ronda_actual > 1 ? '<span class="tag-pill">Ronda ' + p.ronda_actual + "</span>" : "") +
+      (p.prioridad === "alta" ? '<span class="tag-pill prio-alta">● Alta prioridad</span>' : "") +
+      formatosHtml +
+      "</div>" +
+      "</div>" +
+      "</button>"
+    );
+  }
+
+  function wireCardClicks(container) {
+    $all(".pedido-card", container).forEach(function (card) {
+      card.addEventListener("click", function () { abrirDetalle(card.dataset.id); });
+    });
+    resolveThumbnails(container);
+  }
+
+  async function resolveThumbnails(container) {
+    var nodes = $all(".p-thumb[data-thumb-path]", container);
+    for (var i = 0; i < nodes.length; i++) {
+      var node = nodes[i];
+      var path = node.dataset.thumbPath;
+      var url = await getSignedUrl(path);
+      if (url) node.innerHTML = '<img src="' + url + '" alt="" loading="lazy" />';
+    }
+  }
+
+  async function getSignedUrl(path) {
+    var cached = STATE.signedUrlCache[path];
+    if (cached && cached.exp > Date.now()) return cached.url;
+    var res = await sb.storage.from(BUCKET).createSignedUrl(path, 3600);
+    if (res.error || !res.data) return null;
+    STATE.signedUrlCache[path] = { url: res.data.signedUrl, exp: Date.now() + 3000 * 1000 };
+    return res.data.signedUrl;
+  }
+
+  /* ---------------------------------------------------------------
+     9) Vista: Diseñadora
+     --------------------------------------------------------------- */
+  function renderVistaDisenadora() {
+    var uid = STATE.profile.id;
+    var sinAsignar = STATE.pedidos.filter(function (p) { return p.estado === "pendiente_de_asignar"; });
+    var mias = STATE.pedidos.filter(function (p) { return p.asignado_a === uid && p.estado !== "entregado"; });
+
+    var filtersEl = document.getElementById("dis-filters");
+    filtersEl.innerHTML =
+      '<button class="filter-chip" data-f="sin_asignar" aria-pressed="' + (STATE.disFiltro === "sin_asignar") + '">Sin asignar <span class="n mono">' + sinAsignar.length + "</span></button>" +
+      '<button class="filter-chip" data-f="mias" aria-pressed="' + (STATE.disFiltro === "mias") + '">Mías <span class="n mono">' + mias.length + "</span></button>";
+    $all(".filter-chip", filtersEl).forEach(function (b) {
+      b.onclick = function () { STATE.disFiltro = b.dataset.f; renderVistaDisenadora(); };
+    });
+
+    var items = (STATE.disFiltro === "sin_asignar" ? sinAsignar : mias).slice()
+      .sort(function (a, b) { return (parseLocalDate(a.fecha_necesidad) || 0) - (parseLocalDate(b.fecha_necesidad) || 0); });
+
+    var listEl = document.getElementById("dis-list");
+    if (!items.length) {
+      listEl.innerHTML = '<div class="empty-state"><div class="em-mark">🗂️</div><p>' +
+        (STATE.disFiltro === "sin_asignar" ? "No hay pedidos esperando diseñadora." : "No tenés pedidos activos.") + "</p></div>";
+      return;
+    }
+    listEl.innerHTML = '<div class="pedidos-list">' + items.map(pedidoCardHTML).join("") + "</div>";
+    wireCardClicks(listEl);
+  }
+
+  /* ---------------------------------------------------------------
+     10) Vista: Account manager
+     --------------------------------------------------------------- */
+  function renderVistaAM() {
+    var uid = STATE.profile.id;
+    var mios = STATE.pedidos.filter(function (p) { return p.creado_por === uid; });
+    var orden = ["en_revision", "cambios_pedidos", "asignado", "en_proceso", "pendiente_de_asignar", "aprobado", "entregado"];
+    var wrap = document.getElementById("am-groups");
+    if (!mios.length) {
+      wrap.innerHTML = '<div class="empty-state"><div class="em-mark">📋</div><p>Todavía no cargaste ningún pedido. Tocá "+ Nuevo pedido".</p></div>';
+      return;
+    }
+    var html = "";
+    orden.forEach(function (estado) {
+      var grupo = mios.filter(function (p) { return p.estado === estado; })
+        .sort(function (a, b) { return (parseLocalDate(a.fecha_necesidad) || 0) - (parseLocalDate(b.fecha_necesidad) || 0); });
+      if (!grupo.length) return;
+      html += '<div class="group-title">' + ESTADO_LABEL[estado] + " (" + grupo.length + ")</div>";
+      html += '<div class="pedidos-list">' + grupo.map(pedidoCardHTML).join("") + "</div>";
+    });
+    wrap.innerHTML = html;
+    wireCardClicks(wrap);
+  }
+
+  /* ---------------------------------------------------------------
+     11) Vista: Admin — tablero
+     --------------------------------------------------------------- */
+  STATE.adminFiltro = { marca: "", disenador: "", estado: "" };
+
+  function renderVistaAdminTablero() {
+    var pedidos = STATE.pedidos;
+    var hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+    var vencidos = pedidos.filter(function (p) {
+      var d = parseLocalDate(p.fecha_necesidad);
+      return d && d < hoy && p.estado !== "entregado";
+    }).length;
+    var activos = pedidos.filter(function (p) { return p.estado !== "entregado"; }).length;
+    var entregadosConTiempo = pedidos.filter(function (p) { return p.entregado_en; });
+    var rondaProm = pedidos.length ? (pedidos.reduce(function (s, p) { return s + p.ronda_actual; }, 0) / pedidos.length).toFixed(1) : "-";
+    var tiempoProm = "-";
+    if (entregadosConTiempo.length) {
+      var totalMs = entregadosConTiempo.reduce(function (s, p) { return s + (new Date(p.entregado_en) - new Date(p.creado_en)); }, 0);
+      tiempoProm = (totalMs / entregadosConTiempo.length / 86400000).toFixed(1) + "d";
+    }
+
+    document.getElementById("admin-kpis").innerHTML =
+      '<div class="kpi-tile"><div class="kpi-n mono">' + pedidos.length + '</div><div class="kpi-l">Total</div></div>' +
+      '<div class="kpi-tile"><div class="kpi-n mono">' + activos + '</div><div class="kpi-l">Activos</div></div>' +
+      '<div class="kpi-tile' + (vencidos ? " warn" : "") + '"><div class="kpi-n mono">' + vencidos + '</div><div class="kpi-l">Vencidos</div></div>' +
+      '<div class="kpi-tile"><div class="kpi-n mono">' + rondaProm + '</div><div class="kpi-l">Rondas prom.</div></div>' +
+      '<div class="kpi-tile"><div class="kpi-n mono">' + tiempoProm + '</div><div class="kpi-l">Entrega prom.</div></div>';
+
+    var disenadoras = STATE.todosLosPerfiles.filter(function (p) { return p.rol === "disenadora"; });
+    var f = STATE.adminFiltro;
+    document.getElementById("admin-filters").innerHTML =
+      '<select id="af-marca"><option value="">Todas las marcas</option>' + STATE.marcas.map(function (m) { return '<option value="' + m.id + '"' + (f.marca === m.id ? " selected" : "") + ">" + esc(m.nombre) + "</option>"; }).join("") + "</select>" +
+      '<select id="af-disenador"><option value="">Todas las diseñadoras</option>' + disenadoras.map(function (d) { return '<option value="' + d.id + '"' + (f.disenador === d.id ? " selected" : "") + ">" + esc(d.nombre || d.email) + "</option>"; }).join("") + "</select>" +
+      '<select id="af-estado"><option value="">Todos los estados</option>' + ESTADOS.map(function (e) { return '<option value="' + e + '"' + (f.estado === e ? " selected" : "") + ">" + ESTADO_LABEL[e] + "</option>"; }).join("") + "</select>";
+    $("#af-marca").onchange = function () { f.marca = this.value; renderVistaAdminTablero(); };
+    $("#af-disenador").onchange = function () { f.disenador = this.value; renderVistaAdminTablero(); };
+    $("#af-estado").onchange = function () { f.estado = this.value; renderVistaAdminTablero(); };
+
+    var items = pedidos.filter(function (p) {
+      if (f.marca && p.marca_id !== f.marca) return false;
+      if (f.disenador && p.asignado_a !== f.disenador) return false;
+      if (f.estado && p.estado !== f.estado) return false;
+      return true;
+    }).sort(function (a, b) { return (parseLocalDate(a.fecha_necesidad) || 0) - (parseLocalDate(b.fecha_necesidad) || 0); });
+
+    var listEl = document.getElementById("admin-list");
+    if (!items.length) {
+      listEl.innerHTML = '<div class="empty-state"><div class="em-mark">🔍</div><p>Nada con estos filtros.</p></div>';
+      return;
+    }
+    listEl.innerHTML = '<div class="pedidos-list">' + items.map(pedidoCardHTML).join("") + "</div>";
+    wireCardClicks(listEl);
+  }
+
+  /* ---------------------------------------------------------------
+     12) Vista: Admin — usuarios
+     --------------------------------------------------------------- */
+  function renderVistaUsuarios() {
+    var rows = STATE.todosLosPerfiles.slice().sort(function (a, b) { return (a.email || "").localeCompare(b.email || ""); });
+    var rolesOpts = [["pendiente", "Pendiente"], ["admin", "Admin"], ["account_manager", "Account manager"], ["disenadora", "Diseñadora"]];
+    document.getElementById("usuarios-tbody").innerHTML = rows.map(function (u) {
+      return (
+        "<tr>" +
+        '<td>' + esc(u.nombre || "—") + "</td>" +
+        '<td class="mono">' + esc(u.email) + "</td>" +
+        '<td><select data-uid="' + u.id + '" class="usr-rol">' + rolesOpts.map(function (r) { return '<option value="' + r[0] + '"' + (u.rol === r[0] ? " selected" : "") + ">" + r[1] + "</option>"; }).join("") + "</select></td>" +
+        '<td><button class="badge-toggle ' + (u.activo ? "on" : "off") + '" data-uid="' + u.id + '" data-toggle-activo>' + (u.activo ? "Activo" : "Inactivo") + "</button></td>" +
+        "</tr>"
+      );
+    }).join("");
+
+    $all(".usr-rol", document.getElementById("usuarios-tbody")).forEach(function (sel) {
+      sel.onchange = async function () {
+        var uid = this.dataset.uid;
+        var res = await sb.from("profiles").update({ rol: this.value }).eq("id", uid);
+        if (res.error) { toast("No se pudo cambiar el rol."); return; }
+        STATE.perfiles[uid].rol = this.value;
+        var idx = STATE.todosLosPerfiles.findIndex(function (p) { return p.id === uid; });
+        if (idx > -1) STATE.todosLosPerfiles[idx].rol = this.value;
+        toast("Rol actualizado.");
+      };
+    });
+    $all("[data-toggle-activo]", document.getElementById("usuarios-tbody")).forEach(function (btn) {
+      btn.onclick = async function () {
+        var uid = this.dataset.uid;
+        var actual = STATE.perfiles[uid].activo;
+        var res = await sb.from("profiles").update({ activo: !actual }).eq("id", uid);
+        if (res.error) { toast("No se pudo actualizar."); return; }
+        STATE.perfiles[uid].activo = !actual;
+        var idx = STATE.todosLosPerfiles.findIndex(function (p) { return p.id === uid; });
+        if (idx > -1) STATE.todosLosPerfiles[idx].activo = !actual;
+        renderVistaUsuarios();
+      };
+    });
+  }
+
+  /* ---------------------------------------------------------------
+     13) Vista: Admin — catálogos (marcas / tipos de pieza)
+     --------------------------------------------------------------- */
+  function renderVistaCatalogos() {
+    document.getElementById("marcas-tbody").innerHTML = STATE.marcas.map(function (m) {
+      return "<tr><td>" + esc(m.nombre) + "</td><td>" + esc(m.rubro) + '</td><td><button class="badge-toggle ' + (m.activa ? "on" : "off") + '" data-mid="' + m.id + '" data-toggle-marca>' + (m.activa ? "Activa" : "Inactiva") + "</button></td></tr>";
+    }).join("") || '<tr><td colspan="3" class="muted">Sin marcas todavía.</td></tr>';
+
+    document.getElementById("tipos-tbody").innerHTML = STATE.tiposPieza.map(function (t) {
+      return "<tr><td>" + esc(t.nombre) + '</td><td><button class="badge-toggle ' + (t.activo ? "on" : "off") + '" data-tid="' + t.id + '" data-toggle-tipo>' + (t.activo ? "Activo" : "Inactivo") + "</button></td></tr>";
+    }).join("") || '<tr><td colspan="2" class="muted">Sin tipos todavía.</td></tr>';
+
+    $all("[data-toggle-marca]").forEach(function (btn) {
+      btn.onclick = async function () {
+        var m = STATE.marcas.find(function (x) { return x.id === this.dataset.mid; }.bind(this));
+        var res = await sb.from("marcas").update({ activa: !m.activa }).eq("id", m.id);
+        if (!res.error) { m.activa = !m.activa; renderVistaCatalogos(); }
+      };
+    });
+    $all("[data-toggle-tipo]").forEach(function (btn) {
+      btn.onclick = async function () {
+        var t = STATE.tiposPieza.find(function (x) { return x.id === this.dataset.tid; }.bind(this));
+        var res = await sb.from("tipos_pieza").update({ activo: !t.activo }).eq("id", t.id);
+        if (!res.error) { t.activo = !t.activo; renderVistaCatalogos(); }
+      };
+    });
+  }
+
+  document.getElementById("btn-add-marca").addEventListener("click", async function () {
+    var input = document.getElementById("nueva-marca-nombre");
+    var nombre = input.value.trim();
+    if (!nombre) return;
+    var rubro = document.getElementById("nueva-marca-rubro").value;
+    var res = await sb.from("marcas").insert({ nombre: nombre, rubro: rubro }).select().single();
+    if (res.error) { toast("No se pudo crear (¿ya existe?)."); return; }
+    STATE.marcas.push(res.data);
+    STATE.marcas.sort(function (a, b) { return a.nombre.localeCompare(b.nombre); });
+    input.value = "";
+    renderVistaCatalogos();
+  });
+  document.getElementById("btn-add-tipo").addEventListener("click", async function () {
+    var input = document.getElementById("nuevo-tipo-nombre");
+    var nombre = input.value.trim();
+    if (!nombre) return;
+    var res = await sb.from("tipos_pieza").insert({ nombre: nombre }).select().single();
+    if (res.error) { toast("No se pudo crear (¿ya existe?)."); return; }
+    STATE.tiposPieza.push(res.data);
+    STATE.tiposPieza.sort(function (a, b) { return a.nombre.localeCompare(b.nombre); });
+    input.value = "";
+    renderVistaCatalogos();
+  });
+
+  /* ---------------------------------------------------------------
+     14) Modal genérico
+     --------------------------------------------------------------- */
+  function abrirModal(innerHTML, onClose) {
+    cerrarModal();
+    var overlay = el('<div class="overlay"><div class="sheet">' + innerHTML + "</div></div>");
+    overlay.addEventListener("click", function (e) { if (e.target === overlay) cerrarModal(); });
+    document.getElementById("modal-root").appendChild(overlay);
+    document.body.style.overflow = "hidden";
+    overlay._onClose = onClose;
+    return overlay;
+  }
+  function cerrarModal() {
+    var root = document.getElementById("modal-root");
+    var overlay = root.firstElementChild;
+    if (overlay && overlay._onClose) overlay._onClose();
+    root.innerHTML = "";
+    document.body.style.overflow = "";
+    STATE.openPedidoId = null;
+  }
+
+  /* ---------------------------------------------------------------
+     15) Formulario: nuevo pedido
+     --------------------------------------------------------------- */
+  function abrirFormularioNuevoPedido() {
+    var staged = []; // {kind:'file', file} | {kind:'link', url, nombre}
+
+    var marcasOpts = STATE.marcas.filter(function (m) { return m.activa; }).map(function (m) { return '<option value="' + m.id + '">' + esc(m.nombre) + "</option>"; }).join("");
+    var tiposOpts = STATE.tiposPieza.filter(function (t) { return t.activo; }).map(function (t) { return '<option value="' + t.id + '">' + esc(t.nombre) + "</option>"; }).join("");
+
+    var overlay = abrirModal(
+      '<div class="sheet-head"><h2>Nuevo pedido</h2><button class="sheet-close" id="np-close">&times;</button></div>' +
+      '<form class="sheet-body" id="np-form">' +
+      '<div class="row-2">' +
+      '<div class="field"><label class="field-label">Marca <span class="required">*</span></label><select id="np-marca" required><option value="">Elegir…</option>' + marcasOpts + "</select></div>" +
+      '<div class="field"><label class="field-label">Tipo de pieza <span class="required">*</span></label><select id="np-tipo" required><option value="">Elegir…</option>' + tiposOpts + "</select></div>" +
+      "</div>" +
+      '<div class="row-2">' +
+      '<div class="field"><label class="field-label">Campaña</label><input type="text" id="np-campana" placeholder="Ej. Verano 2026" /></div>' +
+      '<div class="field"><label class="field-label">Fecha de necesidad <span class="required">*</span></label><input type="date" id="np-fecha" required /></div>' +
+      "</div>" +
+      '<div class="field"><span class="field-label">Formatos <span class="required">*</span></span><div class="chip-row" id="np-formatos">' +
+      FORMATOS_DISPONIBLES.map(function (f) { return '<button type="button" class="chip" data-formato="' + f.id + '">' + f.label + "</button>"; }).join("") +
+      "</div></div>" +
+      '<div class="field"><span class="field-label">Prioridad</span><div class="radio-row" id="np-prioridad">' +
+      ["baja", "normal", "alta"].map(function (p, i) { return '<label><input type="radio" name="np-prio" value="' + p + '"' + (p === "normal" ? " checked" : "") + '/><span>' + p[0].toUpperCase() + p.slice(1) + "</span></label>"; }).join("") +
+      "</div></div>" +
+      '<div class="field"><label class="field-label">Copy</label><textarea id="np-copy" placeholder="Texto que va en la pieza, si ya está definido…" style="min-height:64px;"></textarea></div>' +
+      '<div class="field"><label class="field-label">Brief <span class="required">*</span></label><textarea id="np-brief" placeholder="Contexto, objetivo, qué debe incluir, qué NO hacer…" required></textarea></div>' +
+      '<div class="field"><span class="field-label">Referencias</span><div class="hint">Subí archivos o pegá links de Drive para material pesado. Los videos no se suben acá: pegá el link.</div>' +
+      '<div class="upload-row"><button type="button" class="btn btn-outline btn-small" id="np-add-file">📎 Subir archivo</button><button type="button" class="btn btn-outline btn-small" id="np-add-link">🔗 Pegar link</button></div>' +
+      '<input type="file" id="np-file-input" accept="' + MIME_ADJUNTOS + '" hidden />' +
+      '<div class="link-input-row" id="np-link-row" hidden><input type="text" id="np-link-url" placeholder="https://drive.google.com/…" /><button type="button" class="btn btn-primary btn-small" id="np-link-add">Agregar</button></div>' +
+      '<div id="np-video-warn"></div>' +
+      '<div class="staged-list" id="np-staged"></div>' +
+      "</div>" +
+      '<p class="error-msg" id="np-msg"></p>' +
+      '<div class="action-bar" style="position:static;border:none;padding:0;margin-top:10px;"><button type="submit" class="btn btn-primary" id="np-submit">Crear pedido</button></div>' +
+      "</form>",
+      function () {}
+    );
+    document.getElementById("np-close").onclick = cerrarModal;
+
+    $all(".chip", $("#np-formatos", overlay)).forEach(function (chip) {
+      chip.onclick = function () { chip.classList.toggle("active"); };
+    });
+
+    function renderStaged() {
+      var wrap = $("#np-staged", overlay);
+      wrap.innerHTML = staged.map(function (s, i) {
+        var label = s.kind === "file" ? s.file.name : (s.nombre || s.url);
+        var icon = s.kind === "file" ? "📎" : "🔗";
+        return '<div class="staged-item">' + icon + ' <span class="name">' + esc(label) + '</span><button type="button" class="rm" data-i="' + i + '">&times;</button></div>';
+      }).join("");
+      $all(".rm", wrap).forEach(function (btn) { btn.onclick = function () { staged.splice(parseInt(btn.dataset.i, 10), 1); renderStaged(); }; });
+    }
+
+    $("#np-add-file", overlay).onclick = function () { $("#np-file-input", overlay).click(); };
+    $("#np-file-input", overlay).onchange = function (e) {
+      var file = e.target.files[0];
+      e.target.value = "";
+      if (!file) return;
+      if (esVideoArchivo(file)) {
+        $("#np-video-warn", overlay).innerHTML = '<div class="video-warning">Los videos no se suben acá (se llena el storage) — pegá el link de Drive con el botón de arriba.</div>';
+        return;
+      }
+      $("#np-video-warn", overlay).innerHTML = "";
+      staged.push({ kind: "file", file: file });
+      renderStaged();
+    };
+    $("#np-add-link", overlay).onclick = function () { $("#np-link-row", overlay).hidden = false; $("#np-link-url", overlay).focus(); };
+    $("#np-link-add", overlay).onclick = function () {
+      var input = $("#np-link-url", overlay);
+      var url = input.value.trim();
+      if (!url) return;
+      staged.push({ kind: "link", url: url, nombre: url.replace(/^https?:\/\//, "").slice(0, 40) });
+      input.value = ""; $("#np-link-row", overlay).hidden = true;
+      renderStaged();
+    };
+
+    $("#np-form", overlay).addEventListener("submit", async function (e) {
+      e.preventDefault();
+      var msg = $("#np-msg", overlay);
+      var marca_id = $("#np-marca", overlay).value;
+      var tipo_pieza_id = $("#np-tipo", overlay).value;
+      var fecha_necesidad = $("#np-fecha", overlay).value;
+      var brief = $("#np-brief", overlay).value.trim();
+      var formatos = $all(".chip.active", $("#np-formatos", overlay)).map(function (c) { return c.dataset.formato; });
+      var prioridad = $('input[name="np-prio"]:checked', overlay).value;
+
+      var errores = [];
+      if (!marca_id) errores.push("Elegí una marca.");
+      if (!tipo_pieza_id) errores.push("Elegí un tipo de pieza.");
+      if (!fecha_necesidad) errores.push("Falta la fecha de necesidad.");
+      if (!formatos.length) errores.push("Elegí al menos un formato.");
+      if (!brief) errores.push("Falta el brief.");
+      if (errores.length) { msg.textContent = errores.join(" "); return; }
+      msg.textContent = "";
+
+      var submitBtn = $("#np-submit", overlay);
+      submitBtn.disabled = true; submitBtn.textContent = "Creando…";
+
+      var insertRes = await sb.from("pedidos").insert({
+        marca_id: marca_id, tipo_pieza_id: tipo_pieza_id,
+        campana: $("#np-campana", overlay).value.trim(),
+        formatos: formatos, copy: $("#np-copy", overlay).value.trim(),
+        brief: brief, prioridad: prioridad, fecha_necesidad: fecha_necesidad,
+        creado_por: STATE.profile.id
+      }).select().single();
+
+      if (insertRes.error) {
+        submitBtn.disabled = false; submitBtn.textContent = "Crear pedido";
+        msg.textContent = "No se pudo crear el pedido. Probá de nuevo.";
+        return;
+      }
+      var pedido = insertRes.data;
+      upsertLocal(STATE.pedidos, pedido, "id");
+
+      for (var i = 0; i < staged.length; i++) {
+        await subirAdjunto(pedido.id, 1, "referencia", staged[i]);
+      }
+      await loadAdjuntosPreview();
+
+      cerrarModal();
+      toast("Pedido creado.");
+      renderCurrentView();
+    });
+  }
+
+  /* ---------------------------------------------------------------
+     16) Subida de adjuntos (archivo o link)
+     --------------------------------------------------------------- */
+  async function subirAdjunto(pedidoId, ronda, tipo, staged) {
+    if (staged.kind === "link") {
+      return sb.from("adjuntos").insert({
+        pedido_id: pedidoId, ronda: ronda, tipo: tipo, es_link: true,
+        url: staged.url, nombre: staged.nombre || staged.url, subido_por: STATE.profile.id
+      });
+    }
+    var file = staged.file;
+    var path = pedidoId + "/" + ronda + "/" + Date.now() + "-" + file.name.replace(/[^a-zA-Z0-9.\-_]/g, "_");
+    var up = await sb.storage.from(BUCKET).upload(path, file, { upsert: false });
+    if (up.error) { toast("No se pudo subir " + file.name); return up; }
+    return sb.from("adjuntos").insert({
+      pedido_id: pedidoId, ronda: ronda, tipo: tipo, es_link: false,
+      url: path, nombre: file.name, subido_por: STATE.profile.id
+    });
+  }
+
+  /* ---------------------------------------------------------------
+     17) Detalle de pedido
+     --------------------------------------------------------------- */
+  async function abrirDetalle(pedidoId) {
+    var p = STATE.pedidos.find(function (x) { return x.id === pedidoId; });
+    if (!p) return;
+
+    // abrirModal() limpia cualquier modal anterior llamando a cerrarModal(),
+    // que a su vez resetea STATE.openPedidoId — por eso el id se fija DESPUÉS
+    // de que abrirModal() vuelve, no antes.
+    abrirModal(detalleHTML(p), function () { STATE.openPedidoId = null; });
+    STATE.openPedidoId = pedidoId;
+    await loadComentarios(pedidoId);
+    renderDetalleAdjuntos(pedidoId);
+    renderDetalleComentarios(pedidoId);
+    renderDetalleAcciones(pedidoId);
+    wireDetalleComentarioForm(pedidoId);
+    renderDetalleUploader(pedidoId);
+  }
+
+  function detalleHTML(p) {
+    var dl = deadlineInfo(p.fecha_necesidad);
+    var formatosHtml = (p.formatos || []).map(function (f) {
+      var found = FORMATOS_DISPONIBLES.find(function (x) { return x.id === f; });
+      return '<span class="tag-pill">' + esc(found ? found.label : f) + "</span>";
+    }).join("");
+    return (
+      '<div class="sheet-head"><h2>' + esc(nombreMarca(p.marca_id)) + '</h2><button class="sheet-close" id="det-close">&times;</button></div>' +
+      '<div class="sheet-body">' +
+      '<div class="p-meta" style="margin-bottom:14px;">' +
+      '<span class="pill ' + p.estado + '">' + ESTADO_LABEL[p.estado] + "</span>" +
+      '<span class="tag-pill">Ronda ' + p.ronda_actual + "</span>" +
+      (p.prioridad === "alta" ? '<span class="tag-pill prio-alta">● Alta prioridad</span>' : "") +
+      formatosHtml +
+      "</div>" +
+      '<div class="field"><div class="dt-label mono muted" style="font-size:11px;text-transform:uppercase;">' + esc(nombreTipo(p.tipo_pieza_id)) + (p.campana ? " · " + esc(p.campana) : "") + "</div></div>" +
+      '<div class="field"><div class="hint" style="margin-bottom:2px;">Deadline: <strong class="' + dl.cls + '">' + esc(dl.text) + '</strong> &middot; Creado por ' + esc(nombrePerfil(p.creado_por)) + " &middot; Asignado a " + esc(p.asignado_a ? nombrePerfil(p.asignado_a) : "nadie todavía") + "</div></div>" +
+      (p.copy ? '<div class="field"><div class="field-label">Copy</div><div>' + esc(p.copy) + "</div></div>" : "") +
+      '<div class="field"><div class="field-label">Brief</div><div style="white-space:pre-wrap;">' + esc(p.brief) + "</div></div>" +
+      '<div class="field"><div class="field-label">Adjuntos</div><div id="det-adjuntos"></div><div id="det-uploader"></div></div>' +
+      '<div class="field"><div class="field-label">Comentarios</div><div id="det-comentarios"></div>' +
+      '<form class="comment-form" id="det-comment-form"><textarea id="det-comment-text" placeholder="Escribir un comentario…"></textarea><button type="submit" class="btn btn-primary">Enviar</button></form>' +
+      "</div>" +
+      "</div>" +
+      '<div id="det-acciones"></div>'
+    );
+  }
+
+  function uploaderHTML(p) {
+    var rol = STATE.profile.rol;
+    var uid = STATE.profile.id;
+    var puedeSubirPropuesta = rol === "disenadora" && p.asignado_a === uid && ["asignado", "en_proceso", "cambios_pedidos"].indexOf(p.estado) > -1;
+    var puedeSubirReferencia = (rol === "account_manager" && p.creado_por === uid) || rol === "admin";
+    var puedeSubirFinal = rol === "disenadora" && p.asignado_a === uid && ["aprobado"].indexOf(p.estado) > -1;
+    if (!puedeSubirPropuesta && !puedeSubirReferencia && !puedeSubirFinal) return "";
+    var tipo = puedeSubirPropuesta ? "propuesta" : (puedeSubirFinal ? "final" : "referencia");
+    var etiqueta = puedeSubirPropuesta ? "Subir propuesta" : (puedeSubirFinal ? "Subir archivo final" : "Agregar referencia");
+    return (
+      '<div class="upload-row" style="margin-top:10px;">' +
+      '<button type="button" class="btn btn-outline btn-small" id="det-add-file" data-tipo="' + tipo + '">📎 ' + etiqueta + "</button>" +
+      '<button type="button" class="btn btn-outline btn-small" id="det-add-link" data-tipo="' + tipo + '">🔗 Pegar link</button>' +
+      "</div>" +
+      '<input type="file" id="det-file-input" accept="' + MIME_ADJUNTOS + '" hidden />' +
+      '<div class="link-input-row" id="det-link-row" hidden><input type="text" id="det-link-url" placeholder="https://drive.google.com/…" /><button type="button" class="btn btn-primary btn-small" id="det-link-add">Agregar</button></div>' +
+      '<div id="det-video-warn"></div>'
+    );
+  }
+
+  function renderDetalleAdjuntos(pedidoId) {
+    var overlay = document.querySelector("#modal-root .overlay");
+    if (!overlay) return;
+    var cont = $("#det-adjuntos", overlay);
+    if (!cont) return;
+    var lista = (STATE.adjuntosPorPedido[pedidoId] || []).slice().sort(function (a, b) { return a.ronda - b.ronda || new Date(a.creado_en) - new Date(b.creado_en); });
+    if (!lista.length) { cont.innerHTML = '<p class="muted" style="font-size:13px;">Todavía no hay adjuntos.</p>'; return; }
+    var porRonda = {};
+    lista.forEach(function (a) { (porRonda[a.ronda] = porRonda[a.ronda] || []).push(a); });
+    var html = "";
+    Object.keys(porRonda).sort(function (a, b) { return a - b; }).forEach(function (r) {
+      html += '<div class="ronda-block"><div class="ronda-label">Ronda ' + r + '</div><div class="adjuntos-list">' +
+        porRonda[r].map(function (a) {
+          var iconOrThumb = (!a.es_link && esImagen(a.nombre))
+            ? '<img class="thumb" data-thumb-path="' + esc(a.url) + '" alt="" />'
+            : '<span class="ic">' + (a.es_link ? "🔗" : "📄") + "</span>";
+          var tipoLabel = { referencia: "Ref", propuesta: "Prop", final: "Final" }[a.tipo] || a.tipo;
+          return '<div class="adjunto-item" data-open-path="' + (a.es_link ? esc(a.url) : esc(a.url)) + '" data-es-link="' + a.es_link + '">' + iconOrThumb +
+            '<span class="name">' + esc(a.nombre) + '</span><span class="tag-pill">' + tipoLabel + "</span></div>";
+        }).join("") + "</div></div>";
+    });
+    cont.innerHTML = html;
+    resolveThumbnails(cont);
+    $all("[data-open-path]", cont).forEach(function (item) {
+      item.style.cursor = "pointer";
+      item.onclick = async function () {
+        if (item.dataset.esLink === "true") { window.open(item.dataset.openPath, "_blank"); return; }
+        var url = await getSignedUrl(item.dataset.openPath);
+        if (url) window.open(url, "_blank");
+      };
+    });
+  }
+
+  function renderDetalleComentarios(pedidoId) {
+    var overlay = document.querySelector("#modal-root .overlay");
+    if (!overlay) return;
+    var cont = $("#det-comentarios", overlay);
+    if (!cont) return;
+    var lista = STATE.comentariosPorPedido[pedidoId] || [];
+    if (!lista.length) { cont.innerHTML = '<p class="muted" style="font-size:13px;">Sin comentarios todavía.</p>'; return; }
+    cont.innerHTML = '<div class="comentarios-list">' + lista.map(function (c) {
+      return '<div class="comentario"><div class="c-head"><span>' + esc(nombrePerfil(c.autor)) + '</span><span>ronda ' + c.ronda + "</span></div><div class=\"c-texto\">" + esc(c.texto) + "</div></div>";
+    }).join("") + "</div>";
+  }
+
+  function wireDetalleComentarioForm(pedidoId) {
+    var overlay = document.querySelector("#modal-root .overlay");
+    document.getElementById("det-close").onclick = cerrarModal;
+    var form = $("#det-comment-form", overlay);
+    form.onsubmit = async function (e) {
+      e.preventDefault();
+      var textarea = $("#det-comment-text", overlay);
+      var texto = textarea.value.trim();
+      if (!texto) return;
+      var p = STATE.pedidos.find(function (x) { return x.id === pedidoId; });
+      var res = await sb.from("comentarios").insert({ pedido_id: pedidoId, ronda: p.ronda_actual, autor: STATE.profile.id, texto: texto });
+      if (res.error) { toast("No se pudo enviar el comentario."); return; }
+      textarea.value = "";
+      if (!STATE.comentariosPorPedido[pedidoId]) STATE.comentariosPorPedido[pedidoId] = [];
+      STATE.comentariosPorPedido[pedidoId].push({ pedido_id: pedidoId, ronda: p.ronda_actual, autor: STATE.profile.id, texto: texto, creado_en: new Date().toISOString() });
+      renderDetalleComentarios(pedidoId);
+    };
+  }
+
+  function renderDetalleUploader(pedidoId) {
+    var overlay = document.querySelector("#modal-root .overlay");
+    if (!overlay) return;
+    var cont = $("#det-uploader", overlay);
+    if (!cont) return;
+    var p = STATE.pedidos.find(function (x) { return x.id === pedidoId; });
+    if (!p) { cont.innerHTML = ""; return; }
+    cont.innerHTML = uploaderHTML(p);
+
+    var fileBtn = $("#det-add-file", overlay);
+    if (!fileBtn) return; // este rol/estado no tiene nada para subir ahora
+    var tipo = fileBtn.dataset.tipo;
+
+    fileBtn.onclick = function () { $("#det-file-input", overlay).click(); };
+    $("#det-file-input", overlay).onchange = async function (e) {
+      var file = e.target.files[0];
+      e.target.value = "";
+      if (!file) return;
+      if (esVideoArchivo(file)) {
+        $("#det-video-warn", overlay).innerHTML = '<div class="video-warning">Los videos no se suben acá — pegá el link de Drive con el botón de al lado.</div>';
+        return;
+      }
+      $("#det-video-warn", overlay).innerHTML = "";
+      await subirAdjunto(pedidoId, p.ronda_actual, tipo, { kind: "file", file: file });
+      await loadAdjuntosPreview();
+      renderDetalleAdjuntos(pedidoId);
+      renderCurrentView();
+    };
+    $("#det-add-link", overlay).onclick = function () { $("#det-link-row", overlay).hidden = false; $("#det-link-url", overlay).focus(); };
+    $("#det-link-add", overlay).onclick = async function () {
+      var input = $("#det-link-url", overlay);
+      var url = input.value.trim();
+      if (!url) return;
+      await subirAdjunto(pedidoId, p.ronda_actual, tipo, { kind: "link", url: url, nombre: url.replace(/^https?:\/\//, "").slice(0, 40) });
+      await loadAdjuntosPreview();
+      renderDetalleAdjuntos(pedidoId);
+      renderCurrentView();
+      input.value = ""; $("#det-link-row", overlay).hidden = true;
+    };
+  }
+
+  /* ---------------------------------------------------------------
+     18) Acciones de estado en el detalle
+     --------------------------------------------------------------- */
+  function accionesDisponibles(p) {
+    var rol = STATE.profile.rol, uid = STATE.profile.id;
+    var acciones = [];
+    if (rol === "admin") {
+      acciones.push({ key: "admin-estado", label: "Cambiar estado (admin)", kind: "select" });
+      acciones.push({ key: "admin-reasignar", label: "Reasignar diseñadora", kind: "select-disenadora" });
+      return acciones;
+    }
+    if (rol === "disenadora") {
+      if (p.estado === "pendiente_de_asignar") acciones.push({ key: "tomar", label: "Tomar pedido" });
+      else if (p.asignado_a === uid) {
+        if (p.estado === "asignado") acciones.push({ key: "en_proceso", label: "Marcar en proceso" });
+        if (p.estado === "en_proceso") acciones.push({ key: "a_revision", label: "Pasar a revisión" });
+        if (p.estado === "cambios_pedidos") {
+          acciones.push({ key: "en_proceso", label: "Retomar (en proceso)" });
+          acciones.push({ key: "a_revision", label: "Pasar a revisión" });
+        }
+      }
+    } else if (rol === "account_manager" && p.creado_por === uid) {
+      if (p.estado === "en_revision") {
+        acciones.push({ key: "aprobar", label: "Aprobar", cls: "btn-primary" });
+        acciones.push({ key: "cambios", label: "Pedir cambios", cls: "btn-danger-outline" });
+      }
+      if (p.estado === "aprobado") acciones.push({ key: "entregado", label: "Marcar entregado" });
+    }
+    return acciones;
+  }
+
+  function renderDetalleAcciones(pedidoId) {
+    var overlay = document.querySelector("#modal-root .overlay");
+    if (!overlay) return;
+    var cont = $("#det-acciones", overlay);
+    if (!cont) return;
+    var p = STATE.pedidos.find(function (x) { return x.id === pedidoId; });
+    if (!p) { cont.innerHTML = ""; return; }
+    var acciones = accionesDisponibles(p);
+    if (!acciones.length) { cont.innerHTML = ""; return; }
+
+    if (STATE.profile.rol === "admin") {
+      var disenadoras = STATE.todosLosPerfiles.filter(function (x) { return x.rol === "disenadora"; });
+      cont.innerHTML =
+        '<div class="action-bar">' +
+        '<select id="det-admin-estado">' + ESTADOS.map(function (e) { return '<option value="' + e + '"' + (e === p.estado ? " selected" : "") + ">" + ESTADO_LABEL[e] + "</option>"; }).join("") + "</select>" +
+        '<select id="det-admin-disenadora"><option value="">Sin asignar</option>' + disenadoras.map(function (d) { return '<option value="' + d.id + '"' + (d.id === p.asignado_a ? " selected" : "") + ">" + esc(d.nombre || d.email) + "</option>"; }).join("") + "</select>" +
+        '<button class="btn btn-primary" id="det-admin-guardar">Guardar</button>' +
+        "</div>";
+      $("#det-admin-guardar", overlay).onclick = async function () {
+        var nuevoEstado = $("#det-admin-estado", overlay).value;
+        var nuevoAsignado = $("#det-admin-disenadora", overlay).value || null;
+        var res = await sb.from("pedidos").update({ estado: nuevoEstado, asignado_a: nuevoAsignado }).eq("id", p.id);
+        if (res.error) { toast("No se pudo guardar: " + res.error.message); return; }
+        toast("Actualizado.");
+      };
+      return;
+    }
+
+    cont.innerHTML = '<div class="action-bar">' + acciones.map(function (a) {
+      return '<button class="btn ' + (a.cls || "btn-outline") + '" data-accion="' + a.key + '">' + a.label + "</button>";
+    }).join("") + "</div>";
+
+    acciones.forEach(function (a) {
+      var btn = $('[data-accion="' + a.key + '"]', overlay);
+      if (!btn) return;
+      btn.onclick = function () { ejecutarAccion(p.id, a.key); };
+    });
+  }
+
+  async function ejecutarAccion(pedidoId, accion) {
+    var p = STATE.pedidos.find(function (x) { return x.id === pedidoId; });
+    if (!p) return;
+    var update = null;
+
+    if (accion === "tomar") update = { estado: "asignado", asignado_a: STATE.profile.id };
+    else if (accion === "en_proceso") update = { estado: "en_proceso" };
+    else if (accion === "a_revision") {
+      var propuestas = (STATE.adjuntosPorPedido[pedidoId] || []).filter(function (a) { return a.ronda === p.ronda_actual && a.tipo === "propuesta"; });
+      if (!propuestas.length && !window.confirm) { /* entorno sin confirm: seguimos igual */ }
+      update = { estado: "en_revision" };
+    } else if (accion === "aprobar") update = { estado: "aprobado" };
+    else if (accion === "entregado") update = { estado: "entregado" };
+    else if (accion === "cambios") {
+      var texto = window.__nextCambiosComentario || "";
+      if (!texto) {
+        var overlay = document.querySelector("#modal-root .overlay");
+        texto = overlay ? $("#det-comment-text", overlay).value.trim() : "";
+      }
+      if (!texto) { toast("Escribí qué cambios pedís en el comentario antes de enviar."); return; }
+      var comentRes = await sb.from("comentarios").insert({ pedido_id: pedidoId, ronda: p.ronda_actual, autor: STATE.profile.id, texto: texto });
+      if (!comentRes.error) {
+        if (!STATE.comentariosPorPedido[pedidoId]) STATE.comentariosPorPedido[pedidoId] = [];
+        STATE.comentariosPorPedido[pedidoId].push({ pedido_id: pedidoId, ronda: p.ronda_actual, autor: STATE.profile.id, texto: texto, creado_en: new Date().toISOString() });
+        renderDetalleComentarios(pedidoId);
+        var overlayForClear = document.querySelector("#modal-root .overlay");
+        if (overlayForClear) { var ta = $("#det-comment-text", overlayForClear); if (ta) ta.value = ""; }
+      }
+      update = { estado: "cambios_pedidos", ronda_actual: p.ronda_actual + 1 };
+    }
+
+    if (!update) return;
+    var res = await sb.from("pedidos").update(update).eq("id", pedidoId);
+    if (res.error) { toast("No se pudo actualizar: " + res.error.message); return; }
+    Object.assign(p, update);
+    toast("Listo.");
+    renderCurrentView();
+  }
+
+  /* ---------------------------------------------------------------
+     19) Arranque
+     --------------------------------------------------------------- */
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("service-worker.js").catch(function (err) {
+        console.warn("No se pudo registrar el service worker (no afecta el funcionamiento normal):", err);
+      });
+    });
+  }
+
+  boot();
+
+  // Expuesto para pruebas automatizadas únicamente.
+  window.__APP_TEST_HOOKS__ = { STATE: STATE, esVideoArchivo: esVideoArchivo, deadlineInfo: deadlineInfo, accionesDisponibles: accionesDisponibles };
+})();
+
+</script>
+</body>
+</html>
